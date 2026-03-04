@@ -1,0 +1,37 @@
+/**
+ * Helm design tokens — single source of truth for theme.
+ * Use var(--token-name) in component CSS modules.
+ */
+:root {
+  /* Surfaces */
+  --color-bg: #0c0c0e;
+  --color-surface: #131316;
+  --color-surface-2: #1a1a1f;
+
+  /* Accent & semantic */
+  --color-accent: #c8a96e;
+  --color-green: #5fb88a;
+  --color-red: #d9685a;
+  --color-blue: #6e9fcf;
+
+  /* Text */
+  --color-text: #e8e8ec;
+  --color-muted: #666672;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Layout (design doc) */
+  --topbar-height: 52px;
+  --sidebar-width: 210px;
+  --tabbar-height: 40px;
+}

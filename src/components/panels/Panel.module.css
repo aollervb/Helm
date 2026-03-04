@@ -1,0 +1,60 @@
+.panel {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-lg);
+}
+
+.panel.panelEditor {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 var(--space-md);
+}
+
+.placeholder {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.error {
+  color: var(--color-red);
+  font-size: 13px;
+  margin: 0 0 var(--space-sm);
+}
+
+.newNoteBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: 14px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.newNoteBtn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.newNoteBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: var(--space-sm) 0 0;
+  font-size: 12px;
+  color: var(--color-muted);
+}

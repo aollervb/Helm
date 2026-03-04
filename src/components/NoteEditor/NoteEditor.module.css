@@ -1,0 +1,160 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-surface-2);
+  flex-shrink: 0;
+}
+
+.toolbarBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 4px 8px;
+  border: none;
+  background: var(--color-surface-2);
+  color: var(--color-muted);
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.toolbarBtn:hover {
+  color: var(--color-text);
+}
+
+.saving {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.split {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.editorPane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-md);
+}
+
+.editor :global(.cm-editor) {
+  height: 100%;
+  font-size: 14px;
+  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.editor :global(.cm-editor .cm-scroller) {
+  min-height: 100%;
+}
+
+.editor :global(.cm-content) {
+  padding: 0;
+  caret-color: var(--color-accent);
+}
+
+.editor :global(.cm-gutters) {
+  background: var(--color-surface);
+  border-color: var(--color-surface-2);
+}
+
+.previewPane {
+  width: 50%;
+  min-width: 200px;
+  border-left: 1px solid var(--color-surface-2);
+  overflow: auto;
+}
+
+.preview {
+  padding: var(--space-lg);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.preview :global(h1),
+.preview :global(h2),
+.preview :global(h3) {
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  font-weight: 700;
+}
+
+.preview :global(h1) { font-size: 1.5em; }
+.preview :global(h2) { font-size: 1.25em; }
+.preview :global(h3) { font-size: 1.1em; }
+
+.preview :global(p) {
+  margin: 0 0 0.75em;
+}
+
+.preview :global(ul),
+.preview :global(ol) {
+  margin: 0 0 0.75em;
+  padding-left: 1.5em;
+}
+
+.preview :global(code) {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+  background: var(--color-surface-2);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.preview :global(pre) {
+  margin: 0 0 0.75em;
+  padding: var(--space-md);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  overflow: auto;
+}
+
+.preview :global(pre code) {
+  background: none;
+  padding: 0;
+}
+
+.preview :global(blockquote) {
+  margin: 0 0 0.75em;
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-muted);
+}
+
+.placeholder,
+.error {
+  padding: var(--space-lg);
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.error {
+  color: var(--color-red);
+}
+
+.errorInline {
+  color: var(--color-red);
+  font-size: 12px;
+  margin-right: var(--space-md);
+}

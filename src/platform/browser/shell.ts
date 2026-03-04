@@ -1,0 +1,6 @@
+/**
+ * Browser fallback: open URL in a new tab.
+ */
+export async function openUrl(url: string): Promise<void> {
+  window.open(url, "_blank", "noopener,noreferrer");
+}
