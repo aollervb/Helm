@@ -1,4 +1,4 @@
-import { getDbWithRetry, getLastLoadError, setDbFailed } from "./database";
+import { getDbWithRetry, getLastLoadError } from "./database";
 import { isTauri } from "../platform/detection";
 
 export interface Link {
@@ -50,7 +50,6 @@ export async function listLinks(): Promise<ListLinksResult> {
     return { items: rows, source: "sqlite" };
   } catch (err) {
     console.warn("Helm: listLinks() failed", err);
-    setDbFailed();
     return { items: [], source: "error" };
   }
 }
@@ -78,7 +77,6 @@ export async function addLink(
     if (row && typeof row === "object") return row as Link;
     return { id: 0, url, label, icon, category, sort_order, created_at: new Date().toISOString() };
   } catch (err) {
-    setDbFailed();
     throw err;
   }
 }
@@ -96,7 +94,6 @@ export async function updateLink(
     if (updates.category != null) await db.execute("UPDATE links SET category = $1 WHERE id = $2", [updates.category, id]);
     if (updates.sort_order != null) await db.execute("UPDATE links SET sort_order = $1 WHERE id = $2", [updates.sort_order, id]);
   } catch (err) {
-    setDbFailed();
     throw err;
   }
 }
@@ -107,7 +104,6 @@ export async function deleteLink(id: number): Promise<void> {
   try {
     await db.execute("DELETE FROM links WHERE id = $1", [id]);
   } catch (err) {
-    setDbFailed();
     throw err;
   }
 }
@@ -120,7 +116,6 @@ export async function reorderLinks(orderedIds: number[]): Promise<void> {
       await db.execute("UPDATE links SET sort_order = $1 WHERE id = $2", [i, orderedIds[i]]);
     }
   } catch (err) {
-    setDbFailed();
     throw err;
   }
 }

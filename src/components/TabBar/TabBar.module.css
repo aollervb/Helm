@@ -1,12 +1,20 @@
 .tabBar {
   height: var(--tabbar-height);
+  min-width: 0;
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-surface-2);
   display: flex;
   align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
   gap: 2px;
   padding: 0 var(--space-sm);
   flex-shrink: 0;
+  scrollbar-width: none;
+}
+
+.tabBar::-webkit-scrollbar {
+  display: none;
 }
 
 .tab,
@@ -15,6 +23,8 @@
   align-items: center;
   gap: var(--space-sm);
   padding: 0 var(--space-md);
+  min-width: 0;
+  flex-shrink: 0;
   border: none;
   background: none;
   color: var(--color-muted);

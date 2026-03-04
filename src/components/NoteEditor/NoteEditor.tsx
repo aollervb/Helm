@@ -26,7 +26,6 @@ export function NoteEditor({ path, notesRoot }: NoteEditorProps) {
 
   const saveContent = useCallback(
     async (text: string) => {
-      if (!text) return;
       setSaving(true);
       setError(null);
       try {
@@ -52,13 +51,13 @@ export function NoteEditor({ path, notesRoot }: NoteEditorProps) {
   );
 
   useEffect(() => {
-    let view: EditorView | null = null;
-
+    let cancelled = false;
     const mount = async () => {
       setLoading(true);
       setError(null);
       try {
         const initial = await StorageService.readNote(path, notesRoot);
+        if (cancelled) return;
         setContent(initial);
 
         const updateListener = EditorView.updateListener.of((update) => {
@@ -74,39 +73,37 @@ export function NoteEditor({ path, notesRoot }: NoteEditorProps) {
           extensions: [markdown(), updateListener],
         });
 
-        view = new EditorView({
+        if (cancelled || !editorRef.current) return;
+        const view = new EditorView({
           state,
-          parent: editorRef.current!,
+          parent: editorRef.current,
         });
+        if (cancelled) {
+          view.destroy();
+          return;
+        }
         viewRef.current = view;
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Failed to load note");
-        setContent("");
+        if (!cancelled) setError(e instanceof Error ? e.message : "Failed to load note");
+        if (!cancelled) setContent("");
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     mount();
     return () => {
+      cancelled = true;
       if (saveTimeoutRef.current) {
         clearTimeout(saveTimeoutRef.current);
         saveTimeoutRef.current = null;
       }
-      view?.destroy();
+      viewRef.current?.destroy();
       viewRef.current = null;
     };
   }, [path, notesRoot, scheduleSave]);
 
-  if (loading) {
-    return (
-      <div className={styles.wrapper}>
-        <p className={styles.placeholder}>Loading…</p>
-      </div>
-    );
-  }
-
-  if (error && loading === false && !content) {
+  if (error && !loading && !content) {
     return (
       <div className={styles.wrapper}>
         <p className={styles.error}>{error}</p>
@@ -116,6 +113,11 @@ export function NoteEditor({ path, notesRoot }: NoteEditorProps) {
 
   return (
     <div className={styles.wrapper}>
+      {loading && (
+        <div className={styles.loadingOverlay} aria-busy>
+          Loading…
+        </div>
+      )}
       <div className={styles.toolbar}>
         {error && <span className={styles.errorInline}>{error}</span>}
         <button

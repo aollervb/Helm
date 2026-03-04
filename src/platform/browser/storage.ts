@@ -39,3 +39,25 @@ export async function noteExists(
 ): Promise<boolean> {
   return false;
 }
+
+export async function createFolder(
+  _relativePath: string,
+  _notesRoot?: string | null
+): Promise<void> {
+  notAvailable("createFolder");
+}
+
+export async function moveEntry(
+  _fromPath: string,
+  _toPath: string,
+  _notesRoot?: string | null
+): Promise<void> {
+  notAvailable("moveEntry");
+}
+
+export async function deleteEntry(
+  _relativePath: string,
+  _notesRoot?: string | null
+): Promise<void> {
+  notAvailable("deleteEntry");
+}

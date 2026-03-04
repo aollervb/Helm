@@ -35,4 +35,22 @@ export const StorageService = {
    */
   noteExists: (path: string, notesRoot?: string | null): Promise<boolean> =>
     impl.noteExists(path, notesRoot),
+
+  /**
+   * Create a folder at the given relative path (e.g. "Work" or "Work/Projects").
+   */
+  createFolder: (relativePath: string, notesRoot?: string | null): Promise<void> =>
+    impl.createFolder(relativePath, notesRoot),
+
+  /**
+   * Move a file or folder from one relative path to another (e.g. "a.md" → "Folder/a.md").
+   */
+  moveEntry: (fromPath: string, toPath: string, notesRoot?: string | null): Promise<void> =>
+    impl.moveEntry(fromPath, toPath, notesRoot),
+
+  /**
+   * Delete a file or folder at the given relative path.
+   */
+  deleteEntry: (relativePath: string, notesRoot?: string | null): Promise<void> =>
+    impl.deleteEntry(relativePath, notesRoot),
 };

@@ -42,6 +42,20 @@
         { "path": "$DOCUMENT/Helm" },
         { "path": "$DOCUMENT/Helm/**" }
       ]
+    },
+    {
+      "identifier": "fs:allow-rename",
+      "allow": [
+        { "path": "$DOCUMENT/Helm" },
+        { "path": "$DOCUMENT/Helm/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-remove",
+      "allow": [
+        { "path": "$DOCUMENT/Helm" },
+        { "path": "$DOCUMENT/Helm/**" }
+      ]
     }
   ]
 }

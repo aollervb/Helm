@@ -5,6 +5,8 @@ import {
   readDir,
   mkdir,
   exists,
+  remove,
+  rename,
   BaseDirectory,
 } from "@tauri-apps/plugin-fs";
 import type { StorageDirEntry } from "../../services/storage.types";
@@ -101,4 +103,48 @@ export async function noteExists(
   }
   const path = notesPath(relativePath);
   return exists(path, { baseDir: BaseDirectory.Document });
+}
+
+export async function createFolder(
+  relativePath: string,
+  customBasePath?: string | null
+): Promise<void> {
+  const trimmed = relativePath.replace(/^\/+/, "").replace(/\/+$/, "");
+  if (!trimmed) return;
+  if (customBasePath) {
+    return invoke("create_notes_dir", { base: customBasePath, path: trimmed });
+  }
+  const path = notesPath(trimmed);
+  await mkdir(path, { baseDir: BaseDirectory.Document, recursive: true });
+}
+
+export async function moveEntry(
+  fromPath: string,
+  toPath: string,
+  customBasePath?: string | null
+): Promise<void> {
+  const from = fromPath.replace(/^\/+/, "").replace(/\/+$/, "");
+  const to = toPath.replace(/^\/+/, "").replace(/\/+$/, "");
+  if (customBasePath) {
+    return invoke("move_notes_entry", { base: customBasePath, from_path: from, to_path: to });
+  }
+  const fromFull = notesPath(from);
+  const toFull = notesPath(to);
+  await rename(fromFull, toFull, {
+    oldPathBaseDir: BaseDirectory.Document,
+    newPathBaseDir: BaseDirectory.Document,
+  });
+}
+
+export async function deleteEntry(
+  relativePath: string,
+  customBasePath?: string | null
+): Promise<void> {
+  const trimmed = relativePath.replace(/^\/+/, "").replace(/\/+$/, "");
+  if (!trimmed) return;
+  if (customBasePath) {
+    return invoke("remove_notes_entry", { base: customBasePath, path: trimmed });
+  }
+  const path = notesPath(trimmed);
+  await remove(path, { baseDir: BaseDirectory.Document, recursive: true });
 }

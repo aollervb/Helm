@@ -1,4 +1,4 @@
-import { getDbWithRetry, getLastLoadError, setDbFailed } from "./database";
+import { getDbWithRetry, getLastLoadError } from "./database";
 import { isTauri } from "../platform/detection";
 
 export interface Todo {
@@ -63,7 +63,6 @@ export async function listTodos(): Promise<ListTodosResult> {
     return { items: rows, source: "sqlite" };
   } catch (err) {
     console.warn("Helm: listTodos() failed", err);
-    setDbFailed();
     return { items: [], source: "error" };
   }
 }
@@ -90,7 +89,6 @@ export async function addTodo(
     if (row && typeof row === "object") return row as Todo;
     return { id: 0, title, completed: 0, tags: tagsJson(tags), due_date, project, created_at: new Date().toISOString() };
   } catch (err) {
-    setDbFailed();
     throw err;
   }
 }
@@ -101,7 +99,6 @@ export async function setTodoCompleted(id: number, completed: boolean): Promise<
   try {
     await db.execute("UPDATE todos SET completed = $1 WHERE id = $2", [completed ? 1 : 0, id]);
   } catch (err) {
-    setDbFailed();
     throw err;
   }
 }
@@ -112,7 +109,6 @@ export async function deleteTodo(id: number): Promise<void> {
   try {
     await db.execute("DELETE FROM todos WHERE id = $1", [id]);
   } catch (err) {
-    setDbFailed();
     throw err;
   }
 }
@@ -123,7 +119,6 @@ export async function updateTodoTags(id: number, tags: string[]): Promise<void> 
   try {
     await db.execute("UPDATE todos SET tags = $1 WHERE id = $2", [tagsJson(tags), id]);
   } catch (err) {
-    setDbFailed();
     throw err;
   }
 }
